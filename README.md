@@ -21,3 +21,8 @@ pre-commit install
 
 ## How to run
 Once the `setup` is complete, you can simply run the `main.ipynb` notebook to generate all the artifacts that are reported in the final report.
+
+Or you can run the `self_contained.py` file that does the same thing as a script:
+```bash
+poetry run python self_contained.py
+```
