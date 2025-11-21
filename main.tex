@@ -1,0 +1,584 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage{fullpage}
+\usepackage[top=2cm, bottom=4.5cm, left=2cm, right=2cm]{geometry}
+\usepackage{amsmath,amsthm,amsfonts,amssymb,amscd}
+\usepackage{lastpage}
+\usepackage{enumerate}
+\usepackage{fancyhdr}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+\usepackage{minted}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{blindtext}
+\usepackage{mathdots}
+\usepackage{calrsfs}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{makecell}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{width=9cm, height=5.5cm, compat=1.9}
+\documentclass[tikz, border=10pt]{standalone}
+\usetikzlibrary{positioning, arrows.meta, calc}
+\usetikzlibrary{automata, positioning, arrows, shapes, snakes}
+\lstset{
+  basicstyle=\ttfamily,
+  columns=fullflexible,
+  frame=single,
+  breaklines=true,
+  postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space},
+}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{blindtext}
+\usepackage{enumitem}
+\usepackage{mathtools}
+\usepackage{titlesec}
+\usepackage{amssymb} %% <- for \square and \blacksuare
+\usepackage[group-separator={,}]{siunitx}
+\usepackage{witharrows}
+\usepackage{mdframed}
+\usepackage{tabularx}    % Flexible-width columns
+
+
+% Node styles
+\tikzstyle{dot}=[fill=white, draw=black, shape=circle]
+\tikzstyle{depot}=[fill=black, draw=black, shape=rectangle]
+\tikzstyle{startstop}=[rectangle, rounded corners, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill={red!30}]
+\tikzstyle{io}=[trapezium, trapezium stretches=true, trapezium left angle=70, trapezium right angle=110, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill={blue!30}]
+\tikzstyle{process}=[rectangle, minimum width=3cm, minimum height=1cm, text centered, text width=3cm, draw=black]
+\tikzstyle{decision}=[diamond, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill={green!30}]
+\tikzstyle{points O}=[fill=white, draw=orange, shape=circle]
+\tikzstyle{endpoint}=[fill=white, draw=red, shape=circle]
+\tikzstyle{M}=[fill=white, draw=blue, shape=circle]
+
+% Edge styles
+\tikzstyle{border}=[-]
+\tikzstyle{sweeper}=[dotted, line width=1pt, draw=magenta]
+\tikzstyle{axis}=[-, line width=1pt]
+\tikzstyle{theta}=[-, line width=1pt, draw=blue]
+\tikzstyle{cluster1}=[-, draw=yellow]
+\tikzstyle{cluster2}=[-, draw={rgb,255: red,191; green,255; blue,0}]
+\tikzstyle{cluster3}=[-, draw={rgb,255: red,255; green,128; blue,0}]
+\tikzstyle{cluster4}=[-, draw={rgb,255: red,128; green,128; blue,0}]
+\tikzstyle{movement}=[draw=red, ->]
+\tikzstyle{arrow}=[thick, line width=1pt, ->, >=stealth]
+\tikzstyle{opt}=[-, line width=1pt, draw=red]
+
+\pgfdeclarelayer{edgelayer}
+\pgfdeclarelayer{nodelayer}
+\pgfsetlayers{edgelayer,nodelayer,main}
+
+\usepackage[demo]{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage[makeroom]{cancel}
+
+\hypersetup{%
+  colorlinks=true,
+  linkcolor=blue,
+  linkbordercolor={0 0 1}
+}
+ 
+\renewcommand\lstlistingname{Code}
+\renewcommand\lstlistlistingname{Codes}
+\def\lstlistingautorefname{Code}
+
+\lstdefinestyle{Python}{
+    language        = Python,
+    frame           = lines, 
+    basicstyle      = \footnotesize,
+    keywordstyle    = \color{blue},
+    stringstyle     = \color{green},
+    commentstyle    = \color{red}\ttfamily
+}
+
+\lstdefinestyle{R}{
+    language=R,
+    frame           = lines, 
+    basicstyle=\small\ttfamily,
+    stringstyle=\color{red},
+    otherkeywords={0,1,2,3,4,5,6,7,8,9},
+    morekeywords={TRUE,FALSE},
+    deletekeywords={data,frame,length,as,character},
+    alsoletter={_,[,]},
+    keywordstyle=\color{blue},
+    commentstyle=\color{cyan},
+}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\centering}{\thesection}{1em}{}
+
+
+\setlength{\parindent}{0.0in}
+\setlength{\parskip}{0.05in}
+
+% Edit these as appropriate
+\newcommand\course{\textit{Dynamic Programming\\and Reinforcement Learning}}
+\newcommand\hwnumber{1}                  % <-- homework number
+\newcommand\NetIDa{\textbf{Martynas Jašinskas} \\ \texttt{m.jasinskas@student.vu.nl}}           % <-- NetID of person #1
+\newcommand\NetIDb{\textbf{Jerry Vũ} \\ \texttt{j.vu@student.vu.nl}}           % <-- NetID of person #2 (Comment this line 
+
+\pagestyle{plain}
+\headheight 4pt
+\lhead{\NetIDa}
+\lhead{\NetIDa\\\NetIDb}   % <-- Comment this line out for problem sets (make sure you are person #1)
+\chead{\Large \textbf{Assignment 2}}
+\rhead{Group 110 \\ \course \\ \today}
+\lfoot{}
+\cfoot{}
+\rfoot{\small\thepage}
+\headsep 1.5em
+
+\newenvironment{lflalign}{%                                                         
+  \def\align@preamble{%                                                             
+    &\strut@                                                                        
+    \setboxz@h{\@lign$\m@th\displaystyle{####}$}%                                   
+    \ifmeasuring@\savefieldlength@\fi                                               
+    \set@field                                                                      
+    \hfil                                                                           
+    \tabskip\z@skip                                                                 
+    &\setboxz@h{\@lign$\m@th\displaystyle{{}####}$}%                                
+    \ifmeasuring@\savefieldlength@\fi                                               
+    \set@field                                                                      
+    \hfil                                                                           
+    \tabskip\alignsep@                                                              
+  }                                                                                 
+  \flalign}
+{\endflalign}
+
+\usepackage{optidef}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{hyperref} %for references
+
+\begin{document}
+
+\thispagestyle{fancy}
+
+\vspace*{3mm}
+\subsection*{A. Setting the stage}
+In order to start our assessment of this problem we need to check whether it meets the conditions of a Markov Decision Chain Process, thus check whether it is both \textbf{communicating} and \textbf{aperiodic}.
+\begin{itemize}
+    \item The chain resets due to forced corrective repairs and there are non-zero transition probabilities to drift to any subsequent state: we can get to any state, therefore, this MDP is \textit{communicating}.
+    \item Each state (that is not a boundary state) has a self-loop transition: this breaks the periodicity since if a state has a cycle of length 1, it \textit{cannot be periodic}.
+\end{itemize}
+
+
+
+
+
+\subsection*{B. MDP Components}\\
+\textbf{State Space}: $S = \{(i,j) | 1 \leq i,j \leq 10\}$
+
+We represent each state as an integer tuple $s = (i,j)$, where $i$ and $j$ represents the deterioration level of component 1 and 2 respectively. Since both components have 10 deterioration levels and are independent of each other, in total the state space is a 100 state grid $|S| = 100$. The states themselves evolve and can be represented as a branching tree which routes back to the root states given corrective or preventative maintenance (See Fig. \ref{fig:base_transitions}).
+
+\textbf{Action Space}: $A = \{\texttt{0: Do Nothing},\texttt{ 1: Repair A},\texttt{ 2: Repair B},\texttt{ 3: Repair Both}\}$ \\
+Since the problem states that we can only get reward if the system is operating and nothing is being repaired, we naturally must have an action to \texttt{Do Nothing} (represented as $a=0$). Furthermore, the problem states that we can perform preventative repairs on either component \texttt{Repair A} (represented as $a=1$) or \texttt{Repair B} (represented as $a=2$). Finally, the problem states that we can repair both components at the same time, giving us the final action: \texttt{Repair Both} (represented as $a=3$).
+
+The action space $A$ is constrained on the state itself, since we cannot choose 0 i.e. "Do Nothing" when we are at a boundary state: $a \in \begin{cases} \{0,1,2,3\} & \text{if } (i,j) <10\\ \{1,2,3\} & \text{if } \max(i,j) = 10 \end{cases}$
+
+\textbf{Reward Function}\\
+Since the problem includes rewards (for system functioning normally) and costs (for repairing components) the reward function reflects both of them. First of all, the costs of repairing are different depending on whether it is a forced "corrective" or voluntary "preventative" repair. We model this cost as a function $C(l)$ that accepts a degradation level $l$, such that:
+$C(l) = \begin{cases}
+    -5 & \text{ if } l < 10 \\
+    -25 & \text{ if } l \le 10
+\end{cases}$.\\
+Finally, since we have finite actions, we model our reward function $r(s,a)$ as discrete cases as well:\\
+$r(s,a) = r((i,j), a) = \begin{cases}
+    1 & \text{ if } a = 0 \text{ and } i,j < 10\\
+    C(i) & \text{ if } a = 1\\
+    C(j) & \text{ if } a = 2\\
+    C(i) + C(j) & \text{ if } a = 3
+\end{cases}$
+
+\textbf{Transition Function}\\
+The transitions for this MDP depend on the action taken:
+\begin{enumerate}
+    \item $p(s'|s,a=0)$. Whenever we choose "Do Nothing", the state drifts stochastically to any 4 possible outcomes as discussed in \textbf{State Space} section and as visualized in Fig. \ref{fig:base_transitions}. Problem states that each component has $P(D)=0.1$ chance of deteriorating each time step, which means there is $P(N)=0.9$ chance of that component staying at the same level. We can model the transition function for choosing $a=0$ as such:\\
+    $p(s'|s,a=0) = \begin{cases}
+        P(N)P(N)=0.81 & \text{if } s' = (i,j) \\
+        P(D)P(N)=0.09 & \text{if } s' = (i+1,j) \\
+        P(N)P(D)=0.09 & \text{if } s' = (i,j+1) \\
+        P(D)P(D)=0.01 & \text{if } s' = (i+1,j+1)
+    \end{cases}$
+    \item $p(s'|x,a \in \{1,2,3\})$. Whenever we choose or are forced to repair a component, the transition is deterministic to the next state depending on the action chosen : $p((1,j)|s,a=1) = p((i,1)|s,a=2) = p((1,1)|s,a=3) =1$. These deterministic transitions are visualized in Fig. \ref{fig:boundary_transitions}.
+\end{enumerate}
+
+\subsection*{B. Policy optimization}
+
+Value Iteration for Poisson Equation: $V_{t+1}(s) = \max_a\{r(s,a) + P_a V_t\}$
+
+Since we have a limited set of actions, we can represent our expanded value iteration formula as:
+
+$$
+V_{t+1}(i, j) = \max
+\left\{ 
+    % Increase line spacing slightly to mimic the 'cases' look
+    \renewcommand{\arraystretch}{1.4} 
+    \begin{array}{l} 
+        % Case 1
+        \underbrace{1 + \left[ 0.81 V_t(i, j) + 0.09 V_t(i+1, j) + 0.09 V_t(i, j+1) + 0.01 V_t(i+1, j+1) \right]}_{a=0 \text{ and } i,j < 10}, \\
+        % Case 2
+        \underbrace{C(i) + V_t(1, j)}_{a=1}, \\
+        % Case 3
+        \underbrace{C(j) + V_t(i, 1)}_{a=2}, \\
+        % Case 4
+        \underbrace{C(i) + C(j) + V_t(1, 1)}_{a=3}
+    \end{array} 
+\right\}
+$$
+% --- Inserted method details: Simulation, Stationary, Poisson, Value iteration ---
+\subsection*{Simulation (method and parameters)}
+We implemented a direct Monte Carlo simulation to estimate the long-run average reward. The simulation uses $T = 1{,}000{,}000$ time-steps and a fixed RNG seed for reproducibility (seed = 42). At each time-step we:
+\begin{itemize}
+    \item if any component is at level $10$ we apply corrective repair immediately and incur cost $-25$ per failed component; repaired component(s) are reset to level $1$;
+    \item otherwise we receive reward $+1$ for the system operating and simulate deterioration for each component as an independent $\mathrm{Bernoulli}(0.1)$ trial;
+    \item the long-run average reward is computed as $\dfrac{1}{T}\sum_{t=1}^T r_t$ (total accumulated reward divided by $T$).
+\end{itemize}
+These parameter choices ($T$ and seed) were selected to reduce sampling variability; using $T=10^6$ gives stable averages matching the stationary/Poisson estimates to at least three significant figures in our experiments.
+
+\subsection*{Stationary distribution (method)}
+We computed the stationary distribution $\pi$ by forward iteration
+\[
+\pi_{t+1} = \pi_t P,
+\]
+starting from $\pi_0$ concentrated at state $(1,1)$, and multiplying by the transition matrix $P$ until convergence. In practice we iterated until
+\[
+\|\pi_{t+1}-\pi_t\|_1 < 10^{-12}
+\]
+or for a large fixed number of iterations (we used up to $10^6$ iterations in some runs). The long-run average reward is then computed as $\langle\pi, r\rangle$. This method yields results consistent with the Monte Carlo simulation above.
+
+\subsection*{Poisson equation (method)}
+We solved the Poisson equation for the collapsed Markov reward chain via simple value iteration:
+\[
+V_{t+1} = r + P\,V_t.
+\]
+After convergence we normalize $V$ by
+\[
+V^\ast = V - \min(V)
+\]
+and compute the bias (relative value) function
+\[
+\phi = r + P\,V^\ast - V^\ast,
+\]
+whose value at any reference state equals the long-run average reward. Iteration was stopped when
+\[
+\|V_{t+1}-V_t\|_\infty < 10^{-10}
+\]
+or after a sufficiently large fixed iteration count when noted.
+
+\subsection*{Value Iteration (pseudocode)}
+\begin{algorithm}
+\caption{Value iteration for MDP (parts c and d)}
+\begin{algorithmic}[1]
+\State Initialize $V(s)\gets 0$ for all states $s$.
+\Repeat
+    \ForAll{states $s$}
+        \State $V_{\text{new}}(s)\gets \displaystyle\max_{a\in A(s)}\Big\{ r(s,a) + \sum_{s'} P_a(s,s')\,V(s')\Big\}$
+    \EndFor
+    \State $V \gets V_{\text{new}}$
+\Until $\|V_{\text{new}}-V\|_\infty < \text{tol}$
+\State \Return policy $\pi(s)=\arg\max_{a\in A(s)}\{ r(s,a) + \sum_{s'} P_a(s,s')\,V(s')\}$
+\end{algorithmic}
+\end{algorithm}
+
+We used $\text{tol}=10^{-6}$ in the reported experiments (or a fixed iteration budget when explicitly stated).
+
+\subsection*{C. Interpreting the results}
+
+
+
+\clearpage
+\newpage
+
+\subsection*{Reproducibility}
+All code used to generate the results is provided in \texttt{main.ipynb} in this repository. Required Python packages are \texttt{numpy} and \texttt{plotly}. To reproduce the results:
+\begin{enumerate}
+    \item (Optional) Create a fresh environment and install dependencies:
+        	exttt{pip install -r requirements.txt}
+    \item Run the notebook:
+        	exttt{jupyter notebook main.ipynb}
+    \item Or run headless and save an executed copy:
+        	exttt{jupyter nbconvert --to notebook --execute main.ipynb --output executed.ipynb}
+\end{enumerate}
+To write static figure images from Plotly you may also need \texttt{kaleido} (e.g., \texttt{pip install kaleido}).
+
+\section*{Appendix}\label{appendix}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lr}
+\toprule
+Approach & \makecell[r]{Long Run \\ Average Reward} \\
+\midrule
+Simulation (b.1) &  0.4351\\
+Stationary Distribution (b.2) &  0.4348\\
+Poisson Equation (b.3) & 0.4348\\
+Value Iteration (allowing preventative repair one failed) (c) & 0.5856\\
+Value Iteration (allowing preventative repair anytime) (d) & 0.8541\\
+\bottomrule
+\end{tabular}
+\caption{Reported long-run average rewards for different approaches.}
+\label{table:reward_table}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/assignment_2_policy_1.png}
+        \caption{Exercise c) optimal policy graph.}
+        \label{fig:policy_c}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/assignment_2_policy_2.png}
+        \caption{Exercise d) optimal policy graph.}
+        \label{fig:policy_d}
+    \end{subfigure}
+    
+
+Convergence diagnostics: all iterative solvers were checked for stability --- the Monte Carlo mean stabilised for $T\ge 10^6$, $\pi$ converged under the stated tolerance, and value iteration reached $\mathrm{tol}=10^{-6}$ within a few thousand iterations in our experiments.
+    \caption{Optimal policy graph for allowing preventative repairs only when another component is broken (left) vs optimal policy for allowing preventative repairs at any state (right). Colors indicate the chosen action: grey = Do Nothing ($0$), blue = Repair A ($1$), red = Repair B ($2$), green = Repair Both ($3$). The legend is categorical (discrete states).}
+    \label{fig:optimal_policies}
+\end{figure}
+
+
+
+\begin{figure}[H]
+    \centering
+
+    
+\begin{tikzpicture}[
+    scale=0.75, transform shape, 
+    % Global Styles
+    node distance=1.8cm and 1.2cm,
+    state/.style={
+        circle, 
+        draw, 
+        thick, 
+        minimum size=1.1cm, 
+        inner sep=0pt,
+        font=\sffamily\bfseries
+    },
+    arrow/.style={
+        ->, 
+        >=Stealth, 
+        thick,
+        rounded corners=5pt
+    },
+    label_text/.style={
+        font=\footnotesize\sffamily,
+        inner sep=2pt,
+        pos=0.55
+    },
+    dot_style/.style={
+        font=\Large\bfseries
+    }
+]
+
+    % --- Nodes ---
+    
+    % Level 1
+    \node[state] (11) {1 1};
+    
+    % Level 2
+    \node[state] (22) [below=of 11] {2 2};
+    \node[state] (21) [left=of 22] {2 1};
+    \node[state] (12) [right=of 22] {1 2};
+    
+    % Level 3
+    \node[state] (33) [below=of 22] {3 3};
+    \node[state] (32) [left=of 33] {3 2};
+    \node[state] (23) [right=of 33] {2 3};
+    
+    % --- Dots (Level 1) ---
+    % Adjusted d21 to "below left" to match the diagonal direction
+    \node[dot_style] (d21) [below left=0.1cm and -0.1cm of 21] {$\iddots$};
+    \node[dot_style] (d12) [below right=0.1cm and -0.1cm of 12] {$\ddots$};
+    
+    % --- Dots (Level 2) ---
+    % Adjusted d32 to "below left" so it aligns with the left branch
+    \node[dot_style] (d32) [below left=0.1cm and -0.1cm of 32] {$\iddots$};
+    \node[dot_style] (d33a) [below=0.2cm of 33] {$\vdots$};
+    \node[dot_style] (d23) [below right=0.1cm and -0.1cm of 23] {$\ddots$};
+    
+    % --- Dots (Level 3 - The bottom row) ---
+    \node[dot_style] (d33b) [below=0.1cm of d33a] {$\vdots$};
+    % Added missing side dots aligned relative to the center dots
+    \node[dot_style] (d_last_left)  [left= 2.4cm of d33b] {$\ddots$}; 
+    \node[dot_style] (d_last_right) [right= 2.4 cm of d33b] {$\iddots$};
+
+    % Level 4 (Bottom State)
+    \node[state] (1010) [below=0.2cm of d33b] {10 10};
+
+    % --- Edges ---
+
+    % Edges from 11
+    \draw[arrow] (11) -- node[label_text, left, xshift=-4pt] {0.09} (21);
+    \draw[arrow] (11) -- node[label_text, fill=white, inner sep=1pt] {0.01} (22);
+    \draw[arrow] (11) -- node[label_text, right, xshift=4pt] {0.09} (12);
+
+    % Edges from 22
+    \draw[arrow] (22) -- node[label_text, left, xshift=-4pt] {0.09} (32);
+    \draw[arrow] (22) -- node[label_text, fill=white, inner sep=1pt] {0.01} (33);
+    \draw[arrow] (22) -- node[label_text, right, xshift=4pt] {0.09} (23);
+
+    % --- Loops ---
+
+    % Loop on 11 (0.81)
+    % Fixed alignment: Shifted text slightly left (xshift) and down (yshift)
+    \draw[arrow] (11.west) ++(0,0.15) -- ++(-0.6,0) |- (11.north) 
+        node[pos=0.25, above, font=\footnotesize\sffamily, xshift=-12pt, yshift=-2pt] {0.81};
+
+    % Loop on 22 (0.81)
+    \draw[arrow] (22) to [looseness=5, out=150, in=90] 
+        node[pos=0.3, left, font=\footnotesize\sffamily, xshift=2pt, yshift=-9pt] {0.81} (22);
+
+    % Big Feedback Loop (1.0)
+    \draw[arrow] (1010.east) -- ++(3.2,0) |- (11.east)
+        node[pos=0.25, right, font=\sffamily] {1};
+
+\end{tikzpicture}
+
+    
+    \caption{State space tree visualization. The problem formulation forms a growing tree where at each non-boundary state (i.e. $(i,j) < 10$), we have only 4 stochastic transitions. The transition probabilities for these 4 outcomes do not change at any tree depth.}
+    \label{fig:base_transitions}
+\end{figure}
+
+
+
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.6\linewidth]{figures/assignment_2_transitions.png}
+%     \caption{State space tree visualization. The problem formulation forms a growing tree where at each non-boundary state (i.e. $(i,j) < 10$), we have only 4 stochastic transitions. The transition probabilities for these 4 outcomes do not change at any tree depth.}
+%     \label{fig:base_transitions}
+% \end{figure}
+
+\begin{figure}[H]
+    \centering
+\begin{tikzpicture}[
+    scale=0.65, transform shape, 
+    % Global Styles
+    node distance=2.0cm and 1.5cm,
+    state/.style={
+        circle, 
+        draw, 
+        ultra thick, 
+        minimum size=1.4cm, 
+        inner sep=0pt,
+        font=\sffamily\large\bfseries
+    },
+    arrow_black/.style={
+        ->, 
+        >=Stealth, 
+        thick,
+        rounded corners=10pt,
+        draw=black
+    },
+    arrow_green/.style={
+        ->, 
+        >=Triangle, 
+        thick,
+        % REDUCED radius to prevents the curve from starting inside the node
+        rounded corners=15pt, 
+        draw=green!60!black, 
+        text=green!60!black
+    },
+    label_text/.style={
+        font=\sffamily\small,
+        inner sep=3pt,
+        fill=white,
+        align=center
+    },
+    dot_style/.style={
+        font=\Large\bfseries,
+        fill=white,
+        inner sep=2pt
+    }
+]
+
+    % --- Nodes ---
+    
+    % Level 1: Root
+    \node[state] (11) {1 1};
+    
+    % Level 2: Middle Row
+    \node[state] (1x) [below left=2.0cm and 1.0cm of 11] {1 x};
+    \node[state] (x1) [below right=2.0cm and 1.0cm of 11] {x 1};
+    
+    % Level 3: Bottom Row
+    \node[state] (10x) [below left=2.0cm and 0.5cm of 1x] {10 x};
+    \node[state] (x10) [below right=2.0cm and 0.5cm of x1] {x 10};
+    
+    % 1010 is centered between the two outer bottom nodes
+    \node[state] (1010) at ($(10x)!0.5!(x10)$) {10 10};
+
+
+    % --- Dots ---
+    
+    \path (11) -- node[dot_style, sloped] {$\dots$} (1x);
+    \path (11) -- node[dot_style, sloped] {$\dots$} (x1);
+    \path (1x) -- node[dot_style, sloped] {$\dots$} (10x);
+    \path (x1) -- node[dot_style, sloped] {$\dots$} (x10);
+    \path (1x) -- node[dot_style, sloped] {$\dots$} (1010);
+    \path (x1) -- node[dot_style, sloped] {$\dots$} (1010);
+
+
+    % --- ARROWS ---
+
+    % 1. Green Arrow (Left)
+    % INCREASED distance from -0.8 to -1.5 to clear the corner radius
+    \draw[arrow_green] (10x.west) -- ++(-1.5,0) coordinate(p1) 
+        |- (11.west);
+    \node[label_text, text=green!60!black, anchor=east] at (p1|-10x.west) [yshift=0.5cm] {1};
+    \node[label_text, text=green!60!black, anchor=south west] at (p1|-11.west) {corrective + \\ preventative};
+
+
+    % 2. Green Arrow (Right)
+    % INCREASED distance from 0.8 to 1.5
+    \draw[arrow_green] (x10.east) -- ++(1.5,0) coordinate(p2)
+        |- (11.east);
+    \node[label_text, text=green!60!black, anchor=west] at (p2|-x10.east) [yshift=0.5cm] {1};
+    \node[label_text, text=green!60!black, anchor=south east] at (p2|-11.east) {preventative + \\ corrective};
+
+
+    % 3. Black Arrow (Small Left)
+    \draw[arrow_black] (10x.north) to[out=90, in=180] (1x.west);
+    \node[label_text] at ($(10x.north) + (-0.0, 1.0)$) {1};
+    \node[label_text] at ($(1x.west) + (-0.9, 0.3)$) {corrective};
+
+
+    % 4. Black Arrow (Small Right)
+    \draw[arrow_black] (x10.north) to[out=90, in=0] (x1.east);
+    \node[label_text] at ($(x10.north) + (0.0, 1.0)$) {1};
+    \node[label_text] at ($(x1.east) + (0.9, 0.3)$) {corrective};
+
+
+    % 5. Big Black Loop
+    \draw[arrow_black] (1010.south) -- ++(0,-0.6) 
+        -| ($(p2) + (1.2,0)$) coordinate(far_right)
+        |- ($(11.north) + (0, 1.0)$) coordinate(top_bar)
+        -- (11.north);
+
+    \node[label_text] at (far_right|-x10.east) [anchor=west] {1};
+    \node[label_text] at (top_bar) [anchor=south] {corrective};
+
+\end{tikzpicture}
+    \caption{State space boundary state transition visualization. Whenever any component reaches degradation level 10, it must be repaired which deterministically brings it back to level 1 for that component. We can choose to repair both components at the same time (marked in green) which then brings us to root state.}
+    \label{fig:boundary_transitions}
+\end{figure}
+
+
+
+\end{document}
